@@ -60,6 +60,18 @@ docker build -t nexus-fpa .
 docker run -p 8501:8501 nexus-fpa
 ```
 
+## Deploy online (Streamlit Community Cloud)
+
+The app needs no secrets or API keys, so it deploys to [Streamlit Community Cloud](https://share.streamlit.io) for free:
+
+1. Sign in at https://share.streamlit.io with GitHub and allow it to read this repository.
+2. Click **Create app** → **Deploy a public app from GitHub**.
+3. Repository: `kartikeyatripathi1254-design/Automated-Financial-Reporting-and-Scenario-Analysis`, branch `main`, main file `app.py`.
+4. Pick a custom URL (e.g. `nexus-fpa`), then open **Advanced settings** and choose **Python 3.12** (the version CI tests with). Community Cloud ignores `runtime.txt`, so this setting is the only way to pick the version.
+5. Click **Deploy**. The first build takes 2–4 minutes; later pushes to `main` redeploy automatically.
+
+Uploads are limited to 50 MB (`.streamlit/config.toml`). Free apps go to sleep after a few days without visitors and wake when someone opens the link.
+
 ## Tests
 
 ```bash
